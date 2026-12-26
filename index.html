@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="hu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightByte | Hobbi web, kód, szerver &amp; kamera (15 évesek)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Bricolage Grotesque', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090b10',
+                        abyss: '#0d111a',
+                        graphite: '#10141d',
+                        panel: '#151b26',
+                        electric: '#2563eb',
+                        cyanbeam: '#38bdf8',
+                        edge: '#222b3d',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .feesux-hero-bg {
+            background-color: #090b10;
+            background-image:
+                radial-gradient(ellipse 70% 55% at 78% 35%, rgba(37, 99, 235, 0.22), transparent 60%),
+                radial-gradient(ellipse 50% 45% at 15% 20%, rgba(56, 189, 248, 0.11), transparent 55%),
+                repeating-linear-gradient(
+                    -8deg,
+                    rgba(56, 189, 248, 0.03) 0px,
+                    rgba(56, 189, 248, 0.03) 1px,
+                    transparent 1px,
+                    transparent 46px
+                );
+        }
+        body {
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        .font-display {
+            letter-spacing: -0.028em;
+            font-optical-sizing: auto;
+        }
+        .font-mono {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.01em;
+        }
+        .filter-btn[data-active="true"] {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #ffffff;
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 0 22px rgba(37, 99, 235, 0.35);
+        }
+        .dash-nav-btn[data-active="true"] {
+            background-color: rgba(37, 99, 235, 0.22);
+            color: #ffffff;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        #toast {
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-[#e2e8f0] font-sans antialiased selection:bg-electric selection:text-white">
+
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-edge/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <span class="font-display font-bold text-base sm:text-lg tracking-[0.14em] text-white uppercase">BRIGHTBYTE</span>
+                <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded-full bg-abyss border border-edge text-cyanbeam uppercase">15y hobbi</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfólió</a>
+                <a href="#folyamat" class="hover:text-white transition-colors">Folyamat</a>
+                <a href="#velemenyek" class="hover:text-white transition-colors">Visszajelzések</a>
+                <a href="#rolunk" class="hover:text-white transition-colors">Rólunk</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" data-copy="brightbyte#hobby" class="copy-btn hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-abyss border border-edge hover:border-cyanbeam/60 text-xs font-mono text-slate-200 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyanbeam"></span>
+                    <span>Instagram: bbwd__</span>
+                </button>
+                <a href="https://www.instagram.com/bbwd__/?hl=en" class="px-4 py-2 rounded-full bg-electric hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors shadow-[0_0_20px_rgba(37,99,235,0.35)]">
+                    Írj nekünk
+                </a>
+                <button id="menu-btn" type="button" aria-label="Menü megnyitása" class="lg:hidden p-2 rounded-full border border-edge bg-abyss text-slate-200 hover:border-cyanbeam">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-abyss border-b border-edge px-4 py-3 space-y-1 text-sm font-medium text-slate-200">
+            <a href="#portfolio" class="block py-2 px-3 rounded-lg hover:bg-panel mobile-nav-link">Portfólió</a>
+            <a href="#folyamat" class="block py-2 px-3 rounded-lg hover:bg-panel mobile-nav-link">Folyamat</a>
+            <a href="#velemenyek" class="block py-2 px-3 rounded-lg hover:bg-panel mobile-nav-link">Visszajelzések</a>
+            <a href="#rolunk" class="block py-2 px-3 rounded-lg hover:bg-panel mobile-nav-link">Rólunk</a>
+            <button type="button" data-copy="hello@brightbyte.hobby.hu" class="copy-btn w-full mt-2 py-2 px-3 rounded-lg border border-edge text-left font-mono text-xs text-cyanbeam">
+                E-mail másolása: hello@brightbyte.hobby.hu
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero szekció -->
+        <section class="feesux-hero-bg border-b border-edge relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 lg:pt-20 lg:pb-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-cyanbeam">
+                            15 ÉVES HOBBI · WEB, KÓD, SZERVER &amp; KAMERA
+                        </p>
+
+                        <h1 class="font-display text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.03] text-white">
+                            hobbi műhelyünk, ahol bármiről írhatsz.
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
+                            Két 15 éves srác vagyunk, akik suli mellett weboldalakkal, scriptekkel, <strong class="text-white font-medium">Proxmox / Docker / NAS</strong> setupokkal és mellékesen kamerabeállításokkal foglalkoznak. Ha valami érdekel vagy egyeztetnél, dobj egy privát üzenetet.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#kapcsolat" class="px-6 py-3 rounded-full bg-electric hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-[0_0_26px_rgba(37,99,235,0.4)]">
+                                Írj nekünk
+                            </a>
+                            <a href="#portfolio" class="px-6 py-3 rounded-full bg-abyss/90 border border-edge hover:border-cyanbeam/70 text-slate-100 text-sm font-medium transition-colors">
+                                Munkák megtekintése →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Jobb oldal: Dashboard / Hobbi munkapad -->
+                    <div class="lg:col-span-7">
+                        <div class="rounded-2xl bg-abyss/95 border border-edge shadow-[0_28px_80px_rgba(0,0,0,0.65)] overflow-hidden">
+                            <div class="px-4 py-2.5 bg-graphite border-b border-edge flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyanbeam/80"></span>
+                                    <span class="ml-2 text-xs font-mono text-slate-300 truncate">BrightByte Hub — Hobbi Munkapad</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded bg-panel border border-edge font-mono text-[10px] text-cyanbeam">15Y · DM</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-12 min-h-[340px]">
+                                <aside class="sm:col-span-3 bg-graphite/80 border-b sm:border-b-0 sm:border-r border-edge p-2.5 flex sm:flex-col gap-1 overflow-x-auto">
+                                    <button type="button" data-dash="all" data-active="true" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Áttekintés
+                                    </button>
+                                    <button type="button" data-dash="web" data-active="false" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Projektek
+                                    </button>
+                                    <button type="button" data-dash="camera" data-active="false" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Kamerák
+                                    </button>
+                                    <button type="button" data-dash="code" data-active="false" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Kód
+                                    </button>
+                                    <button type="button" data-dash="server" data-active="false" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Szerver
+                                    </button>
+                                    <button type="button" data-dash="rules" data-active="false" class="dash-nav-btn shrink-0 text-left px-3 py-2 rounded-lg border border-transparent text-xs font-medium text-slate-300 transition-colors">
+                                        Infó
+                                    </button>
+                                </aside>
+
+                                <div class="sm:col-span-9 p-4 sm:p-5 space-y-4">
+                                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                                        <div class="rounded-xl bg-panel/80 border border-edge p-3">
+                                            <div class="font-mono text-[10px] uppercase text-slate-400">CSAPAT</div>
+                                            <div class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">2 srác</div>
+                                            <div class="font-mono text-[10px] text-cyanbeam mt-0.5">15 éves · suli után</div>
+                                        </div>
+                                        <div class="rounded-xl bg-panel/80 border border-edge p-3">
+                                            <div class="font-mono text-[10px] uppercase text-slate-400">PROXMOX LAB</div>
+                                            <div id="kpi-server-val" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">6 VM/LXC</div>
+                                            <div id="kpi-server-sub" class="font-mono text-[10px] text-cyanbeam mt-0.5">Docker · NAS · teszt</div>
+                                        </div>
+                                        <div class="rounded-xl bg-panel/80 border border-edge p-3">
+                                            <div class="font-mono text-[10px] uppercase text-slate-400">KAMERA</div>
+                                            <div class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Mellékes</div>
+                                            <div class="font-mono text-[10px] text-amber-300 mt-0.5">NVR / app / kábel</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rounded-xl bg-panel/60 border border-edge p-3.5">
+                                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
+                                            <span id="chart-label">Heti hobbi aktivitás (Web / Kód / Szerver / Kamera)</span>
+                                            <span class="text-cyanbeam">LIVE HOBBY</span>
+                                        </div>
+                                        <div id="dash-bars" class="h-24 flex items-end gap-2">
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[42%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[65%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[52%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[78%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[60%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[92%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[84%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[70%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[96%]"></div>
+                                            <div class="flex-1 rounded-t bg-gradient-to-t from-electric/60 to-cyanbeam/90 h-[74%]"></div>
+                                        </div>
+                                    </div>
+
+                                    <div id="dash-list" class="divide-y divide-edge/80 rounded-xl bg-panel/40 border border-edge text-xs">
+                                        <div data-row="web" class="dash-row px-3.5 py-2 flex items-center justify-between gap-2">
+                                            <span class="font-medium text-white">ByteDeck Landing</span>
+                                            <span class="text-slate-400 hidden sm:inline">Reszponzív oldal</span>
+                                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-electric/25 text-cyanbeam">Web</span>
+                                        </div>
+                                        <div data-row="code" class="dash-row px-3.5 py-2 flex items-center justify-between gap-2">
+                                            <span class="font-medium text-white">QueueGuard Bot</span>
+                                            <span class="text-slate-400 hidden sm:inline">Automatizálás &amp; log</span>
+                                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyanbeam/20 text-cyanbeam">Kód</span>
+                                        </div>
+                                        <div data-row="server" class="dash-row px-3.5 py-2 flex items-center justify-between gap-2">
+                                            <span class="font-medium text-white">pve-lab-01</span>
+                                            <span class="text-slate-400 hidden sm:inline">CPU 28% · RAM 61% · LXC/Docker</span>
+                                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-blue-500/25 text-cyanbeam">Proxmox</span>
+                                        </div>
+                                        <div data-row="camera" class="dash-row px-3.5 py-2 flex items-center justify-between gap-2">
+                                            <span class="font-medium text-white">Udvari 4CH Setup</span>
+                                            <span class="text-slate-400 hidden sm:inline">NVR + mobilos elérés</span>
+                                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-400/15 text-amber-300">Kamera</span>
+                                        </div>
+                                        <div data-row="rules" class="dash-row px-3.5 py-2 flex items-center justify-between gap-2">
+                                            <span class="font-medium text-white">Egyeztetés</span>
+                                            <span class="text-slate-400 hidden sm:inline">Privát üzenetben</span>
+                                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-700/60 text-slate-200">DM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>BRIGHTBYTE // 15 ÉVES HOBBI · PRIVÁT EGYEZTETÉS</span>
+                    <a href="#portfolio" class="hover:text-cyanbeam transition-colors inline-flex items-center gap-1.5">
+                        <span>Görgess a továbbiakhoz</span>
+                        <span>↓</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfólió / Kísérletek -->
+        <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 border-b border-edge bg-abyss/40">
+            <div class="max-w-7xl mx-auto space-y-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-cyanbeam">01 / Portfólió</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1">Munkák &amp; kísérletek</h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Portfólió szűrők">
+                        <button type="button" data-filter="all" data-active="true" class="filter-btn px-4 py-2 rounded-full border border-edge bg-graphite font-mono text-xs uppercase text-slate-200 transition-all">Mind</button>
+                        <button type="button" data-filter="web" data-active="false" class="filter-btn px-4 py-2 rounded-full border border-edge bg-graphite font-mono text-xs uppercase text-slate-200 transition-all">Web</button>
+                        <button type="button" data-filter="code" data-active="false" class="filter-btn px-4 py-2 rounded-full border border-edge bg-graphite font-mono text-xs uppercase text-slate-200 transition-all">Kód</button>
+                        <button type="button" data-filter="server" data-active="false" class="filter-btn px-4 py-2 rounded-full border border-edge bg-graphite font-mono text-xs uppercase text-slate-200 transition-all">Szerver</button>
+                        <button type="button" data-filter="camera" data-active="false" class="filter-btn px-4 py-2 rounded-full border border-edge bg-graphite font-mono text-xs uppercase text-slate-200 transition-all">Kamera</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article data-category="web" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-cyanbeam">
+                                <span>WEB</span>
+                                <span>01</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">ByteDeck Landing</h3>
+                            <p class="text-sm text-slate-300">Sötét-kék elrendezés, mobilmenü és gyors statikus felület.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">HTML · Tailwind · JS</div>
+                    </article>
+
+                    <article data-category="server" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-cyanbeam">
+                                <span>SZERVER</span>
+                                <span>02</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Proxmox Homelab &amp; LXC</h3>
+                            <p class="text-sm text-slate-300">VM/LXC konténerek, Docker stackek és reverse proxy tesztelésre.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">Proxmox · Docker · Nginx</div>
+                    </article>
+
+                    <article data-category="server" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-cyanbeam">
+                                <span>SZERVER</span>
+                                <span>03</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">NAS &amp; Fájlmegosztó Teszt</h3>
+                            <p class="text-sm text-slate-300">Házi fájlmegosztás, mentési próbák és lokális dev-környezet.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">ZFS/SMB · Backup · LAN</div>
+                    </article>
+
+                    <article data-category="code" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-cyanbeam">
+                                <span>KÓD</span>
+                                <span>04</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">SortPulse Script</h3>
+                            <p class="text-sm text-slate-300">Segédscript fájlok rendszerezésére, átnevezésére és naplózásra.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">CLI · Automatizálás</div>
+                    </article>
+
+                    <article data-category="web" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-cyanbeam">
+                                <span>WEB</span>
+                                <span>05</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">SnippetVault Felület</h3>
+                            <p class="text-sm text-slate-300">Jegyzet- és parancsgyűjtő felület kereséssel és másolással.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">UI · LocalStorage</div>
+                    </article>
+
+                    <article data-category="camera" class="project-card rounded-2xl bg-graphite border border-edge p-6 flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between font-mono text-xs text-amber-300">
+                                <span>MELLÉKESEN · KAMERA</span>
+                                <span>06</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white">Hozzáférések Rendbetétele</h3>
+                            <p class="text-sm text-slate-300">Meglévő kamerák app-kapcsolatának, időszinkronjának és zónáinak beállítása.</p>
+                        </div>
+                        <div class="font-mono text-xs text-slate-400 border-t border-edge pt-3">App · Hálózat</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Folyamat -->
+        <section id="folyamat" class="py-20 px-4 sm:px-6 lg:px-8 border-b border-edge">
+            <div class="max-w-7xl mx-auto space-y-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyanbeam">02 / Folyamat</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1">Hogyan szoktunk összedobni valamit</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="rounded-2xl bg-abyss border border-edge p-6 space-y-2">
+                        <div class="font-mono text-xs text-cyanbeam">01 / PRIVÁT ÜZENET</div>
+                        <h3 class="font-display text-xl font-bold text-white">Írd le, mit szeretnél</h3>
+                        <p class="text-sm text-slate-300">Discord-on vagy e-mailben átbeszéljük az ötletet, a keretet és hogy mikor fér bele suli mellett.</p>
+                    </div>
+                    <div class="rounded-2xl bg-abyss border border-edge p-6 space-y-2">
+                        <div class="font-mono text-xs text-cyanbeam">02 / ÉPÍTÉS</div>
+                        <h3 class="font-display text-xl font-bold text-white">Gyors prototípus</h3>
+                        <p class="text-sm text-slate-300">Délutánonként vagy hétvégén összerakjuk az oldalt, a botot, a VM/LXC tesztet vagy a kamerabeállítást.</p>
+                    </div>
+                    <div class="rounded-2xl bg-abyss border border-edge p-6 space-y-2">
+                        <div class="font-mono text-xs text-cyanbeam">03 / ÁTADÁS</div>
+                        <h3 class="font-display text-xl font-bold text-white">Teszt és finomhangolás</h3>
+                        <p class="text-sm text-slate-300">Átnézzük együtt, működik-e minden, és privátban lezárjuk a részleteket.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+      
+        <!-- Rólunk -->
+        <section id="rolunk" class="py-20 px-4 sm:px-6 lg:px-8 border-b border-edge">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyanbeam">04 / Rólunk</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">Két 15 éves, aki szeret építeni</h2>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        A BrightByte a közös hobbi-projektjeink gyűjtőhelye. Ha látsz valami érdekeset, vagy privátban megbeszélnél egy weboldalt, scriptet, szervert vagy kamerabeállítást, írj ránk.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 rounded-2xl bg-abyss border border-edge p-6 space-y-3 font-mono text-xs">
+                    <div class="flex justify-between border-b border-edge pb-2">
+                        <span class="text-slate-400">ÉLETKOR</span>
+                        <span class="text-white">15 év</span>
+                    </div>
+                    <div class="flex justify-between border-b border-edge pb-2">
+                        <span class="text-slate-400">STÁTUSZ</span>
+                        <span class="text-cyanbeam">Hobbi · Privát DM</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">ELÉRHETŐSÉG</span>
+                        <span class="text-slate-200">Instagram</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+    <script>
+        const showToast = (msg) => {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2000);
+        };
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const value = btn.dataset.copy;
+                try { await navigator.clipboard.writeText(value); } catch (_) {}
+                showToast(`Másolva: ${value}`);
+            });
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+            a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.project-card');
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const f = btn.dataset.filter;
+                filterBtns.forEach((b) => b.dataset.active = String(b === btn));
+                cards.forEach((card) => {
+                    card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f);
+                });
+            });
+        });
+
+        const dashBtns = document.querySelectorAll('.dash-nav-btn');
+        const dashRows = document.querySelectorAll('.dash-row');
+        const chartLabel = document.getElementById('chart-label');
+        const barHeights = {
+            all:    ['42%','65%','52%','78%','60%','92%','84%','70%','96%','74%'],
+            web:    ['70%','82%','64%','88%','75%','68%','90%','72%','80%','76%'],
+            code:   ['55%','60%','85%','72%','90%','64%','78%','94%','68%','82%'],
+            server: ['80%','76%','84%','79%','88%','91%','74%','82%','86%','78%'],
+            camera: ['35%','45%','40%','72%','58%','62%','50%','80%','66%','54%'],
+            rules:  ['50%','50%','50%','50%','50%','50%','50%','50%','50%','50%'],
+        };
+        const bars = Array.from(document.querySelectorAll('#dash-bars > div'));
+        dashBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.dash;
+                dashBtns.forEach((b) => b.dataset.active = String(b === btn));
+                dashRows.forEach((row) => {
+                    row.classList.toggle('opacity-35', tab !== 'all' && row.dataset.row !== tab);
+                });
+                const heights = barHeights[tab] || barHeights.all;
+                bars.forEach((bar, i) => { bar.style.height = heights[i]; });
+                chartLabel.textContent = tab === 'all'
+                    ? 'Heti hobbi aktivitás (Web / Kód / Szerver / Kamera)'
+                    : `Fókusz: ${btn.textContent.trim()}`;
+            });
+        });
+
+        const form = document.getElementById('contact-form');
+        const statusEl = document.getElementById('form-status');
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            statusEl.textContent = 'Üzenet rögzítve (demo) — élesben kösd be Formspree-re vagy Discord webhookra.';
+            statusEl.classList.remove('hidden');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
